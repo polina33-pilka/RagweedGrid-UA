@@ -19,9 +19,10 @@ PLANT_COLUMNS = ["decimalLatitude", "decimalLongitude", "coordinateUncertaintyIn
 
 def load_plants(path):
     header = pd.read_csv(path, sep="\t", nrows=0, quoting=csv.QUOTE_NONE).columns
-    missing = [c for c in PLANT_COLUMNS if c not in header]
-    if "genus" not in header:
-        raise SystemExit("У файлі рослин немає колонки genus")
+    needed = PLANT_COLUMNS + ["genus"]
+    missing = [c for c in needed if c not in header]
+    if missing:
+        raise SystemExit(f"У файлі рослин немає колонок: {missing}")
     plants = pd.read_csv(path, sep="\t", usecols=sorted(set(PLANT_COLUMNS) | {"genus"}),
                          quoting=csv.QUOTE_NONE, on_bad_lines="skip", low_memory=False)
     is_ambrosia = plants["genus"].astype(str).str.contains("Ambrosia", case=False, na=False)
