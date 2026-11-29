@@ -2,7 +2,7 @@ numpy==1.26.4
 pandas==2.2.2
 scipy==1.13.1
 scikit-learn==1.5.1
-joblib
-requests
-rasterio
-matplotlib
+joblib==1.6.0
+matplotlib==3.7.2
+rasterio==1.4.4
+requests==2.31.0
