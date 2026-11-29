@@ -78,4 +78,17 @@ meta = {
     "features": FEATURES,
     "threshold_medium": t_medium,
     "threshold_high": t_high,
-    "cv_auc_regions": round
+    "cv_auc_regions": round(float(cv_auc.mean()), 3),
+    "cv_auc_regions_std": round(float(cv_auc.std()), 3),
+    "season_months": [SEASON_FIRST_MONTH, SEASON_LAST_MONTH],
+    "grid_step_deg": 0.2,
+    "climate_file": "full_grid_climate_data_v3.csv",
+    "interpolated_share": 0.0,
+    "sklearn_version": sklearn.__version__,
+}
+with open(OUT_DIR + "model_v2_meta.json", "w", encoding="utf-8") as f:
+    json.dump(meta, f, ensure_ascii=False, indent=2)
+
+print(f"\nЗбережено в {OUT_DIR}: ambrosia_risk_model_v2.joblib, risk_map_v2.geojson, "
+      "landcover_lookup.csv, model_v2_meta.json")
+print("Версія scikit-learn:", sklearn.__version__)
